@@ -14,9 +14,14 @@ export default function HomeScreen() {
       <StatusBar barStyle="light-content" />
 
       <View style={styles.header}>
-        <Text style={styles.greeting}>Hello,</Text>
+        <Text style={styles.greeting}>Hello,
+            <Text style={styles.subtitle}>
+                <Text style={styles.rias}> RIAS </Text> 
+                    Wishes You A Happy Hunt!
+                </Text>
+        </Text>
         <Text style={styles.names}>Govinth V Quintin!</Text>
-        <Text style={styles.subtitle}>Rias Wishes You A Happy Hunt!</Text>
+        
       </View>
 
     </View>
@@ -55,10 +60,15 @@ const styles = StyleSheet.create({
     textShadowOffset:{width:0,height:0},
     textShadowRadius:9.5,
   },
-  subtitle: {
+  rias:{
+    fontFamily:"Dune",
     color: "#999999",
-    fontSize: 14,
-    marginTop: 8,
+    fontSize: 5,
+  },
+  subtitle: {
+    fontFamily:"Dune",
+    color: "#999999",
+    fontSize:5,
     textShadowColor:"rgb(255, 255, 255)",
     textShadowOffset:{width:0,height:0},
     textShadowRadius:2.5,
