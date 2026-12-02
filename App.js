@@ -66,9 +66,21 @@
 //   },
 // });
 
-import React from "react";
+
+import React, { useState, useEffect } from "react";
 import LoadingScreen from "./components/LoadingScreen";
+import HomeScreen from "./components/HomeScreen";
 
 export default function App() {
-  return <LoadingScreen />;
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2700);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return loading ? <LoadingScreen /> : <HomeScreen />;
 }
