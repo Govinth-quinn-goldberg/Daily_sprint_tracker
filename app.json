@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "DailySprint",
@@ -6,17 +7,25 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+    "icon": "./assets/icon.png",
     "splash": {
       "backgroundColor": "#090A0D"
     },
     "android": {
+      "package": "com.govinth.dailysprint",
       "adaptiveIcon": {
+        "foregroundImage":"./assets/icon.png",
         "backgroundColor": "#090A0D"
       },
       "edgeToEdgeEnabled": true
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9a2d1962-b02e-4a1f-9f62-8a56e2d85722"
+      }
+    }
   }
 }

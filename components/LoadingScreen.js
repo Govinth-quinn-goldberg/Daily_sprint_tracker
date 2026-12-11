@@ -9,7 +9,7 @@ export default function LoadingScreen() {
   ).current;
 
   const { width, height } = useWindowDimensions();
-  const title = "YOUR DAILY SPRINT";
+  const title = "YOUR PERSONAL DIARY";
 
   useEffect(() => {
     Animated.timing(zoom, {
@@ -113,7 +113,7 @@ titleRow: {
 },
   title: {
     color: "#373737",
-    fontSize:25,
+    fontSize:20,
     fontFamily:"Dune",
     textShadowColor:"rgb(192, 192, 192)",
     textShadowOffset:{width:0,height:0},

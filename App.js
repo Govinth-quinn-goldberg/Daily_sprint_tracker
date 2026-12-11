@@ -70,7 +70,7 @@
 import React, { useState, useEffect } from "react";
 import LoadingScreen from "./components/LoadingScreen";
 import HomeScreen from "./components/HomeScreen";
-
+import DashboardScreen from "./components/DashboardScreen";
 export default function App() {
   const [loading, setLoading] = useState(true);
 
@@ -82,5 +82,5 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  return loading ? <LoadingScreen /> : <HomeScreen />;
+  return loading?(<LoadingScreen/>):(<><DashboardScreen/></>);
 }
