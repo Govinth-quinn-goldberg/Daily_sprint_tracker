@@ -1,14 +1,14 @@
 import React from "react";
 import{View,Text,StyleSheet,TouchableOpacity}from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-export default function BottomNav(){
+export default function BottomNav({onNavigate}){
     return(
         <View style={styles.container}>
             <TouchableOpacity>
                 <Ionicons name="list" size={24} color="#aaa" />
             </TouchableOpacity>
 
-            <TouchableOpacity>
+            <TouchableOpacity onPress={()=>onNavigate("calendar")}>
                 <Ionicons name="calendar-outline" size={24} color="#aaa" />
             </TouchableOpacity>
 

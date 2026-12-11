@@ -71,9 +71,12 @@ import React, { useState, useEffect } from "react";
 import LoadingScreen from "./components/LoadingScreen";
 import HomeScreen from "./components/HomeScreen";
 import DashboardScreen from "./components/DashboardScreen";
+import CalendarScreen from "./components/CalendarScreen";
+import BottomNav from "./components/BottomNav";
+
 export default function App() {
   const [loading, setLoading] = useState(true);
-
+  const [screen, setScreen]=useState("dashboard");
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
@@ -82,5 +85,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  return loading?(<LoadingScreen/>):(<><DashboardScreen/></>);
+  return loading ? (<LoadingScreen />) : screen === "calendar" ? (<CalendarScreen />) : (
+  <DashboardScreen onNavigate={setScreen} />);
 }

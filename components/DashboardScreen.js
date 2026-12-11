@@ -344,7 +344,7 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useFonts } from "expo-font";
 import BottomNav from "../components/BottomNav";
-export default function DashboardScreen() {
+export default function DashboardScreen({onNavigate}) {
     const [fontload]=useFonts({
         Dune:require("../assets/Dune_Rise.ttf")
     });
@@ -402,7 +402,7 @@ export default function DashboardScreen() {
 
                 <View style={styles.graphArea} /></View>
             </View>
-            <BottomNav />
+            <BottomNav onNavigate={onNavigate} />
         </View>
     );
 }
