@@ -73,6 +73,9 @@ import HomeScreen from "./components/HomeScreen";
 import DashboardScreen from "./components/DashboardScreen";
 import CalendarScreen from "./components/CalendarScreen";
 import BottomNav from "./components/BottomNav";
+import DiaryScreen from "./components/DiaryScreen";
+import EntriesScreen from "./components/EntriesScreen";
+
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -85,6 +88,15 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  return loading ? (<LoadingScreen />) : screen === "calendar" ? (<CalendarScreen />) : (
-  <DashboardScreen onNavigate={setScreen} />);
+  return loading ? (
+  <LoadingScreen />
+) : screen === "calendar" ? (
+  <CalendarScreen onNavigate={setScreen} />
+) : screen === "diary" ? (
+  <DiaryScreen onNavigate={setScreen} />
+) : screen === "entries" ? (
+  <EntriesScreen onNavigate={setScreen} />
+) : (
+  <DashboardScreen onNavigate={setScreen} />
+);
 }
