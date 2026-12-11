@@ -340,11 +340,17 @@
 //     alignItems: "center",
 //   },
 // });
-import { useFonts } from "expo-font";
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { useFonts } from "expo-font";
+import BottomNav from "../components/BottomNav";
 export default function DashboardScreen() {
-  
+    const [fontload]=useFonts({
+        Dune:require("../assets/Dune_Rise.ttf")
+    });
+    if(!fontload){
+        return null;
+    }
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Chronicles</Text>
@@ -362,16 +368,52 @@ export default function DashboardScreen() {
                     <Text style={styles.label}>Best streak</Text>
                 </View>
             </View>
+            {/* MONTH STATS */}
+            <Text style={styles.sectionTitle}>Month stats</Text>
+
+            <View style={styles.monthSelector}>
+                <Text style={styles.arrow}>‹</Text>
+                <Text style={styles.monthText}>December 2026</Text>
+                <Text style={styles.arrow}>›</Text>
+            </View>
+
+            <View style={styles.statsRow}>
+                <View style={styles.card}>
+                    <Text style={styles.label}>Entries per month</Text>
+                </View>
+
+                <View style={styles.card}>
+                    <Text style={styles.label}>Entries per day</Text>
+                </View>
+            </View>
+
+            <View style={styles.moodCard}>
+                <Text style={styles.cardTitle}>Mood trend</Text>
+                <Text style={styles.subtitle}>Track your mood over time</Text>
+
+            <View style={styles.graphContainer}>
+                <View style={styles.moodLabels}>
+                    <Text style={styles.emoji}>😄</Text>
+                    <Text style={styles.emoji}>🙂</Text>
+                    <Text style={styles.emoji}>😐</Text>
+                    <Text style={styles.emoji}>🙁</Text>
+                    <Text style={styles.emoji}>😠</Text>
+                </View>
+
+                <View style={styles.graphArea} /></View>
+            </View>
+            <BottomNav />
         </View>
     );
 }
 
 const styles=StyleSheet.create({
+
     container:{
         flex:1,
         backgroundColor:"#101010",
         paddingTop:55,
-        paddingHorizontal:10
+        paddingHorizontal:10,
     },
     subtitles:{
         color:"#ffffff"
@@ -381,12 +423,13 @@ const styles=StyleSheet.create({
     color: "#ffffff",
     fontSize: 28,
     fontWeight: "bold",
-    marginBottom: 18,
+    marginBottom: 12,
   },
 
   statsRow: {
     flexDirection: "row",
     gap: 8,
+    marginTop:12,
   },
 
   card: {
@@ -402,4 +445,69 @@ const styles=StyleSheet.create({
     color: "#cccccc",
     fontSize: 12,
   },
+  sectionTitle: {
+  color: "#fff",
+  fontSize: 19,
+  fontWeight: "bold",
+  marginTop: 12,
+},
+
+monthSelector: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  paddingHorizontal: 18,
+  paddingVertical: 14,
+},
+
+monthText: {
+  color: "#fff",
+  fontSize: 18,
+  fontWeight: "bold",
+},
+
+arrow: {
+  color: "#fff",
+  fontSize: 28,
+},
+
+moodCard: {
+  backgroundColor: "#191d1d",
+  padding: 15,
+  borderRadius: 14,
+  marginTop: 12,
+},
+
+cardTitle: {
+  color: "#eee",
+  fontSize: 18,
+  fontWeight: "600",
+},
+
+subtitle: {
+  color: "#999",
+  fontSize: 13,
+  
+},
+graphContainer: {
+  flexDirection: "row",
+  marginTop: 20,
+  gap: 12,
+},
+
+moodLabels: {
+  justifyContent: "space-between",
+  height: 170,
+},
+
+emoji: {
+  fontSize: 23,
+},
+
+graphArea: {
+  flex: 1,
+  height: 170,
+  borderWidth: 1,
+  borderColor: "#555",
+},
 });
