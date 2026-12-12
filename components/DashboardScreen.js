@@ -340,84 +340,385 @@
 //     alignItems: "center",
 //   },
 // });
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+
+
+// import React from "react";
+// import { View, Text, StyleSheet } from "react-native";
+// import { useFonts } from "expo-font";
+// import BottomNav from "../components/BottomNav";
+// export default function DashboardScreen({onNavigate}) {
+//     const [fontload]=useFonts({
+//         Dune:require("../assets/Dune_Rise.ttf")
+//     });
+//     if(!fontload){
+//         return null;
+//     }
+//     return (
+//         <View style={styles.container}>
+//             <Text style={styles.title}>Chronicles</Text>
+//             <Text style={styles.subtitles}>Tell Rias about your day !</Text>    
+//             <View style={styles.statsRow}>
+//                 <View style={styles.card}>
+//                     <Text style={styles.label}>Total entries</Text>
+//                 </View>
+
+//                 <View style={styles.card}>
+//                     <Text style={styles.label}>Current streak</Text>
+//                 </View>
+
+//                 <View style={styles.card}>
+//                     <Text style={styles.label}>Best streak</Text>
+//                 </View>
+//             </View>
+//             {/* MONTH STATS */}
+//             <Text style={styles.sectionTitle}>Month stats</Text>
+
+//             <View style={styles.monthSelector}>
+//                 <Text style={styles.arrow}>‹</Text>
+//                 <Text style={styles.monthText}>December 2026</Text>
+//                 <Text style={styles.arrow}>›</Text>
+//             </View>
+
+//             <View style={styles.statsRow}>
+//                 <View style={styles.card}>
+//                     <Text style={styles.label}>Entries per month</Text>
+//                 </View>
+
+//                 <View style={styles.card}>
+//                     <Text style={styles.label}>Entries per day</Text>
+//                 </View>
+//             </View>
+
+//             <View style={styles.moodCard}>
+//                 <Text style={styles.cardTitle}>Mood trend</Text>
+//                 <Text style={styles.subtitle}>Track your mood over time</Text>
+
+//             <View style={styles.graphContainer}>
+//                 <View style={styles.moodLabels}>
+//                     <Text style={styles.emoji}>😄</Text>
+//                     <Text style={styles.emoji}>🙂</Text>
+//                     <Text style={styles.emoji}>😐</Text>
+//                     <Text style={styles.emoji}>🙁</Text>
+//                     <Text style={styles.emoji}>😠</Text>
+//                 </View>
+
+//                 <View style={styles.graphArea} /></View>
+//             </View>
+//             <BottomNav onNavigate={onNavigate} />
+//         </View>
+//     );
+// }
+
+// const styles=StyleSheet.create({
+
+//     container:{
+//         flex:1,
+//         backgroundColor:"#101010",
+//         paddingTop:55,
+//         paddingHorizontal:10,
+//     },
+//     subtitles:{
+//         color:"#ffffff"
+//     },
+
+//   title: {
+//     color: "#ffffff",
+//     fontSize: 28,
+//     fontWeight: "bold",
+//     marginBottom: 12,
+//   },
+
+//   statsRow: {
+//     flexDirection: "row",
+//     gap: 8,
+//     marginTop:12,
+//   },
+
+//   card: {
+//     flex: 1,
+//     backgroundColor: "#1b1b1b",
+//     padding: 10,
+//     borderRadius: 12,
+//     height: 70,
+//     justifyContent: "center",
+//   },
+
+//   label: {
+//     color: "#cccccc",
+//     fontSize: 12,
+//   },
+//   sectionTitle: {
+//   color: "#fff",
+//   fontSize: 19,
+//   fontWeight: "bold",
+//   marginTop: 12,
+// },
+
+// monthSelector: {
+//   flexDirection: "row",
+//   justifyContent: "space-between",
+//   alignItems: "center",
+//   paddingHorizontal: 18,
+//   paddingVertical: 14,
+// },
+
+// monthText: {
+//   color: "#fff",
+//   fontSize: 18,
+//   fontWeight: "bold",
+// },
+
+// arrow: {
+//   color: "#fff",
+//   fontSize: 28,
+// },
+
+// moodCard: {
+//   backgroundColor: "#191d1d",
+//   padding: 15,
+//   borderRadius: 14,
+//   marginTop: 12,
+// },
+
+// cardTitle: {
+//   color: "#eee",
+//   fontSize: 18,
+//   fontWeight: "600",
+// },
+
+// subtitle: {
+//   color: "#999",
+//   fontSize: 13,
+  
+// },
+// graphContainer: {
+//   flexDirection: "row",
+//   marginTop: 20,
+//   gap: 12,
+// },
+
+// moodLabels: {
+//   justifyContent: "space-between",
+//   height: 170,
+// },
+
+// emoji: {
+//   fontSize: 23,
+// },
+
+// graphArea: {
+//   flex: 1,
+//   height: 170,
+//   borderWidth: 1,
+//   borderColor: "#555",
+// },
+// });
+
+
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+} from "react-native";
+
 import { useFonts } from "expo-font";
 import BottomNav from "../components/BottomNav";
-export default function DashboardScreen({onNavigate}) {
-    const [fontload]=useFonts({
-        Dune:require("../assets/Dune_Rise.ttf")
-    });
-    if(!fontload){
-        return null;
-    }
-    return (
-        <View style={styles.container}>
-            <Text style={styles.title}>Chronicles</Text>
-            <Text style={styles.subtitles}>Tell Rias about your day !</Text>    
-            <View style={styles.statsRow}>
-                <View style={styles.card}>
-                    <Text style={styles.label}>Total entries</Text>
-                </View>
+import { getEntries } from "../components/DiaryStorage";
 
-                <View style={styles.card}>
-                    <Text style={styles.label}>Current streak</Text>
-                </View>
+const moods = ["😄", "🙂", "😐", "🙁", "😠"];
 
-                <View style={styles.card}>
-                    <Text style={styles.label}>Best streak</Text>
-                </View>
-            </View>
-            {/* MONTH STATS */}
-            <Text style={styles.sectionTitle}>Month stats</Text>
+export default function DashboardScreen({ onNavigate }) {
 
-            <View style={styles.monthSelector}>
-                <Text style={styles.arrow}>‹</Text>
-                <Text style={styles.monthText}>December 2026</Text>
-                <Text style={styles.arrow}>›</Text>
-            </View>
+  const [fontload] = useFonts({
+    Dune: require("../assets/Dune_Rise.ttf"),
+  });
 
-            <View style={styles.statsRow}>
-                <View style={styles.card}>
-                    <Text style={styles.label}>Entries per month</Text>
-                </View>
+  const [entries, setEntries] = useState([]);
 
-                <View style={styles.card}>
-                    <Text style={styles.label}>Entries per day</Text>
-                </View>
-            </View>
+  // Load saved diary entries
+  useEffect(() => {
+    loadDashboard();
+  }, []);
 
-            <View style={styles.moodCard}>
-                <Text style={styles.cardTitle}>Mood trend</Text>
-                <Text style={styles.subtitle}>Track your mood over time</Text>
+  const loadDashboard = async () => {
+    const data = await getEntries();
+    setEntries(data);
+  };
+
+  // Count how many times each mood was selected
+  const moodCounts = moods.map((mood) => ({
+    mood,
+    count: entries.filter((entry) => entry.mood === mood).length,
+  }));
+
+  const maxMoodCount = Math.max(
+    ...moodCounts.map((item) => item.count),
+    1
+  );
+
+  if (!fontload) {
+    return null;
+  }
+
+  return (
+    <View style={styles.container}>
+
+      <ScrollView
+        style={styles.scrollArea}
+        showsVerticalScrollIndicator={false}
+      >
+
+        <Text style={styles.title}>Chronicles</Text>
+        <Text style={styles.subtitles}>Tell Rias about your day!</Text>
+
+        {/* GENERAL STATS */}
+
+        <View style={styles.statsRow}>
+
+          <View style={styles.card}>
+            <Text style={styles.label}>Total entries</Text>
+            <Text style={styles.value}>{entries.length}</Text>
+          </View>
+
+          <View style={styles.card}>
+            <Text style={styles.label}>Current streak</Text>
+            <Text style={styles.value}>-</Text>
+          </View>
+
+          <View style={styles.card}>
+            <Text style={styles.label}>Best streak</Text>
+            <Text style={styles.value}>-</Text>
+          </View>
+
+        </View>
+
+        {/* MONTH STATS */}
+
+        <Text style={styles.sectionTitle}>Month stats</Text>
+
+        <View style={styles.monthSelector}>
+          <Text style={styles.arrow}>‹</Text>
+          <Text style={styles.monthText}>December 2026</Text>
+          <Text style={styles.arrow}>›</Text>
+        </View>
+
+        <View style={styles.statsRow}>
+
+          <View style={styles.card}>
+            <Text style={styles.label}>Entries per month</Text>
+            <Text style={styles.value}>
+              {entries.filter((entry) => {
+                const date = new Date(entry.date);
+                const now = new Date();
+
+                return (
+                  date.getMonth() === now.getMonth() &&
+                  date.getFullYear() === now.getFullYear()
+                );
+              }).length}
+            </Text>
+          </View>
+
+          <View style={styles.card}>
+            <Text style={styles.label}>Entries per day</Text>
+            <Text style={styles.value}>
+              {entries.length > 0
+                ? (
+                    entries.length /
+                    Math.max(
+                      1,
+                      new Set(
+                        entries.map((entry) =>
+                          new Date(entry.date).toDateString()
+                        )
+                      ).size
+                    )
+                  ).toFixed(1)
+                : "0"}
+            </Text>
+          </View>
+
+        </View>
+
+        {/* MOOD GRAPH */}
+
+        <View style={styles.moodCard}>
+
+          <Text style={styles.cardTitle}>Mood trend</Text>
+
+          <Text style={styles.subtitle}>
+            Your mood distribution across all entries
+          </Text>
+
+          {entries.length === 0 ? (
+
+            <Text style={styles.emptyText}>
+              Your mood graph will appear once you add diary entries.
+            </Text>
+
+          ) : (
 
             <View style={styles.graphContainer}>
-                <View style={styles.moodLabels}>
-                    <Text style={styles.emoji}>😄</Text>
-                    <Text style={styles.emoji}>🙂</Text>
-                    <Text style={styles.emoji}>😐</Text>
-                    <Text style={styles.emoji}>🙁</Text>
-                    <Text style={styles.emoji}>😠</Text>
+
+              {moodCounts.map((item) => (
+
+                <View key={item.mood} style={styles.moodRow}>
+
+                  <Text style={styles.emoji}>
+                    {item.mood}
+                  </Text>
+
+                  <View style={styles.barBackground}>
+                    <View
+                      style={[
+                        styles.bar,
+                        {
+                          width: `${(item.count / maxMoodCount) * 100}%`,
+                        },
+                      ]}
+                    />
+                  </View>
+
+                  <Text style={styles.moodCount}>
+                    {item.count}
+                  </Text>
+
                 </View>
 
-                <View style={styles.graphArea} /></View>
+              ))}
+
             </View>
-            <BottomNav onNavigate={onNavigate} />
+
+          )}
+
         </View>
-    );
+
+      </ScrollView>
+
+      <BottomNav onNavigate={onNavigate} />
+
+    </View>
+  );
 }
 
-const styles=StyleSheet.create({
+const styles = StyleSheet.create({
 
-    container:{
-        flex:1,
-        backgroundColor:"#101010",
-        paddingTop:55,
-        paddingHorizontal:10,
-    },
-    subtitles:{
-        color:"#ffffff"
-    },
+  container: {
+    flex: 1,
+    backgroundColor: "#101010",
+    paddingTop: 55,
+    paddingHorizontal: 10,
+  },
+
+  scrollArea: {
+    flex: 1,
+  },
+
+  subtitles: {
+    color: "#ffffff",
+  },
 
   title: {
     color: "#ffffff",
@@ -429,7 +730,7 @@ const styles=StyleSheet.create({
   statsRow: {
     flexDirection: "row",
     gap: 8,
-    marginTop:12,
+    marginTop: 12,
   },
 
   card: {
@@ -437,7 +738,7 @@ const styles=StyleSheet.create({
     backgroundColor: "#1b1b1b",
     padding: 10,
     borderRadius: 12,
-    height: 70,
+    height: 75,
     justifyContent: "center",
   },
 
@@ -445,69 +746,103 @@ const styles=StyleSheet.create({
     color: "#cccccc",
     fontSize: 12,
   },
+
+  value: {
+    color: "#ffffff",
+    fontSize: 20,
+    fontWeight: "bold",
+    marginTop: 5,
+  },
+
   sectionTitle: {
-  color: "#fff",
-  fontSize: 19,
-  fontWeight: "bold",
-  marginTop: 12,
-},
+    color: "#fff",
+    fontSize: 19,
+    fontWeight: "bold",
+    marginTop: 12,
+  },
 
-monthSelector: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  paddingHorizontal: 18,
-  paddingVertical: 14,
-},
+  monthSelector: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+  },
 
-monthText: {
-  color: "#fff",
-  fontSize: 18,
-  fontWeight: "bold",
-},
+  monthText: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
 
-arrow: {
-  color: "#fff",
-  fontSize: 28,
-},
+  arrow: {
+    color: "#fff",
+    fontSize: 28,
+  },
 
-moodCard: {
-  backgroundColor: "#191d1d",
-  padding: 15,
-  borderRadius: 14,
-  marginTop: 12,
-},
+  moodCard: {
+    backgroundColor: "#191d1d",
+    padding: 15,
+    borderRadius: 14,
+    marginTop: 12,
+    marginBottom: 20,
+  },
 
-cardTitle: {
-  color: "#eee",
-  fontSize: 18,
-  fontWeight: "600",
-},
+  cardTitle: {
+    color: "#eee",
+    fontSize: 18,
+    fontWeight: "600",
+  },
 
-subtitle: {
-  color: "#999",
-  fontSize: 13,
-  
-},
-graphContainer: {
-  flexDirection: "row",
-  marginTop: 20,
-  gap: 12,
-},
+  subtitle: {
+    color: "#999",
+    fontSize: 13,
+    marginTop: 5,
+  },
 
-moodLabels: {
-  justifyContent: "space-between",
-  height: 170,
-},
+  graphContainer: {
+    marginTop: 22,
+    gap: 17,
+  },
 
-emoji: {
-  fontSize: 23,
-},
+  moodRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
 
-graphArea: {
-  flex: 1,
-  height: 170,
-  borderWidth: 1,
-  borderColor: "#555",
-},
+  emoji: {
+    fontSize: 23,
+    width: 30,
+  },
+
+  barBackground: {
+    flex: 1,
+    height: 12,
+    backgroundColor: "#303030",
+    borderRadius: 10,
+    overflow: "hidden",
+  },
+
+  bar: {
+    height: "100%",
+    backgroundColor: "#aaaaaa",
+    borderRadius: 10,
+  },
+
+  moodCount: {
+    color: "#fff",
+    fontSize: 13,
+    width: 20,
+    textAlign: "right",
+  },
+
+  emptyText: {
+    color: "#777",
+    fontSize: 14,
+    marginTop: 25,
+    marginBottom: 15,
+    textAlign: "center",
+  },
+
 });
