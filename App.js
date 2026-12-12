@@ -1,102 +1,170 @@
+// import React, { useState, useEffect } from "react";
 // import LoadingScreen from "./components/LoadingScreen";
-// import React from "react";
-// import {
-//   View,
-//   Text,
-//   StyleSheet,
-//   StatusBar,
-//   Image
-// } from "react-native";
-// import {useFonts} from "expo-font";
+// import HomeScreen from "./components/HomeScreen";
+// import DashboardScreen from "./components/DashboardScreen";
+// import CalendarScreen from "./components/CalendarScreen";
+// import BottomNav from "./components/BottomNav";
+// import DiaryScreen from "./components/DiaryScreen";
+// import EntriesScreen from "./components/EntriesScreen";
+
 
 // export default function App() {
-//   const[fontsloaded]=useFonts({
-//     Dune:require("./assets/Dune_Rise.ttf"),
-//   });
-//   if(!fontsloaded){
-//     return null;
-//   }
-//   return (
-//     <View>
-//       <LoadingScreen/>
-//       <View style={styles.container}>
+//   const [loading, setLoading] = useState(true);
+//   const [screen, setScreen]=useState("dashboard");
+//   useEffect(() => {
+//     const timer = setTimeout(() => {
+//       setLoading(false);
+//     }, 2700);
 
-//         <StatusBar barStyle="light-content" />
+//     return () => clearTimeout(timer);
+//   }, []);
 
-//         {/* Text in foreground */}
-//         <View style={styles.content}>
-//           <Text style={styles.title}>Daily sprint</Text>
-
-//           <Text style={styles.subtitle}>
-//             Plan Your Day. Own Your Progress
-//           </Text>
-//         </View>
-
-//       </View>
-//     </View>
-    
-//   );
+//   return loading ? (
+//   <LoadingScreen />
+// ) : screen === "calendar" ? (
+//   <CalendarScreen onNavigate={setScreen} />
+// ) : screen === "diary" ? (
+//   <DiaryScreen onNavigate={setScreen} />
+// ) : screen === "entries" ? (
+//   <EntriesScreen onNavigate={setScreen} />
+// ) : (
+//   <DashboardScreen onNavigate={setScreen} />
+// );
 // }
 
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: "#090A0D",
-//   },
 
-//   content: {
-//     padding: 20,
-//     paddingTop: 70,
-//     alignSelf: "stretch",
-//   },
+// import React, { useState, useEffect } from "react";
+// import LoadingScreen from "./components/LoadingScreen";
+// import DashboardScreen from "./components/DashboardScreen";
+// import CalendarScreen from "./components/CalendarScreen";
+// import DiaryScreen from "./components/DiaryScreen";
+// import EntriesScreen from "./components/EntriesScreen";
+// import AlarmScreen from "./components/AlarmScreen";
 
-//   title: {
-//   fontSize: 30,
-//   right:35,
-//   fontFamily: "Dune",
-//   color: "#FFFFFF",
-//   letterSpacing: -1.5,
-//   transform: [{ scaleX: 0.85 }],
-// },
+// export default function App() {
+//   const [loading, setLoading] = useState(true);
+//   const [screen, setScreen] = useState("dashboard");
 
-//   subtitle: {
-//     fontSize: 15,
-//     color: "#999999",
-//     marginTop: 8,
-//   },
-// });
+//   // Temporary preview time. We'll connect the actual alarm setup later.
+//   const [alarmTime, setAlarmTime] = useState("07:00 AM");
 
+//   useEffect(() => {
+//     const timer = setTimeout(() => {
+//       setLoading(false);
+//     }, 2700);
+
+//     return () => clearTimeout(timer);
+//   }, []);
+
+//   if (loading) {
+//     return <LoadingScreen />;
+//   }
+//   if (screen === "calendar") {
+//     return <CalendarScreen onNavigate={setScreen} />;
+//   }
+//   if (screen === "diary") {
+//     return <DiaryScreen onNavigate={setScreen} />;
+//   }
+//   if (screen === "entries") {
+//     return <EntriesScreen onNavigate={setScreen} />;
+//   }
+//   if (screen === "alarm") {
+//     return <AlarmScreen alarmTime={alarmTime} />;
+//   }
+//   return <DashboardScreen onNavigate={setScreen} />;
+// }
 
 import React, { useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 import LoadingScreen from "./components/LoadingScreen";
-import HomeScreen from "./components/HomeScreen";
 import DashboardScreen from "./components/DashboardScreen";
 import CalendarScreen from "./components/CalendarScreen";
-import BottomNav from "./components/BottomNav";
 import DiaryScreen from "./components/DiaryScreen";
 import EntriesScreen from "./components/EntriesScreen";
+import AlarmScreen from "./components/AlarmScreen";
+import AlarmSetupScreen from "./components/AlarmSetupScreen";
 
+const ALARM_KEY = "chronicles_alarm";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
-  const [screen, setScreen]=useState("dashboard");
+  const [screen, setScreen] = useState("dashboard");
+  const [alarmTime, setAlarmTime] = useState(null);
+
+  // Load saved alarm
   useEffect(() => {
+    let active = true;
+
+    const loadAlarm = async () => {
+      try {
+        const savedAlarm = await AsyncStorage.getItem(ALARM_KEY);
+
+        if (active && savedAlarm) {
+          setAlarmTime(savedAlarm);
+        }
+      } catch (error) {
+        console.log("Error loading alarm:", error);
+      }
+    };
+
+    loadAlarm();
+
     const timer = setTimeout(() => {
       setLoading(false);
     }, 2700);
 
-    return () => clearTimeout(timer);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, []);
 
-  return loading ? (
-  <LoadingScreen />
-) : screen === "calendar" ? (
-  <CalendarScreen onNavigate={setScreen} />
-) : screen === "diary" ? (
-  <DiaryScreen onNavigate={setScreen} />
-) : screen === "entries" ? (
-  <EntriesScreen onNavigate={setScreen} />
-) : (
-  <DashboardScreen onNavigate={setScreen} />
-);
+  // Save alarm
+  const saveAlarm = async (time) => {
+    try {
+      await AsyncStorage.setItem(ALARM_KEY, time);
+      setAlarmTime(time);
+      setScreen("alarm");
+    } catch (error) {
+      console.log("Error saving alarm:", error);
+    }
+  };
+
+  if (loading) {
+    return <LoadingScreen />;
+  }
+
+  if (screen === "alarm") {
+    return (
+      <AlarmScreen
+        alarmTime={alarmTime}
+        onAddAlarm={() => setScreen("alarmSetup")}
+      />
+    );
+  }
+
+  if (screen === "alarmSetup") {
+    return (
+      <AlarmSetupScreen
+        initialTime={alarmTime}
+        onSave={saveAlarm}
+        onCancel={() => setScreen("alarm")}
+      />
+    );
+  }
+
+  if (screen === "calendar") {
+    return <CalendarScreen onNavigate={setScreen} />;
+  }
+
+  if (screen === "diary") {
+    return <DiaryScreen onNavigate={setScreen} />;
+  }
+
+  if (screen === "entries") {
+    return <EntriesScreen onNavigate={setScreen} />;
+  }
+
+  return <DashboardScreen onNavigate={setScreen} />;
 }

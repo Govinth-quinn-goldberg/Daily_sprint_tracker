@@ -20,33 +20,16 @@ export default function BottomNav({onNavigate}){
                 <Ionicons name="stats-chart" size={24} color="#fff" />
             </TouchableOpacity>
 
-            <TouchableOpacity>
+            {/* <TouchableOpacity>
                 <Ionicons name="settings-outline" size={24} color="#aaa" />
+            </TouchableOpacity> */}
+            <TouchableOpacity onPress={() => onNavigate("alarm")}>
+                <Ionicons name="alarm-outline" size={24} color="#aaa" />
             </TouchableOpacity>
         </View>
     );
 }
-// const styles = StyleSheet.create({
-//   container: {
-//     height: 70,
-//     backgroundColor: "#1b1b1b",
-//     flexDirection: "row",
-//     justifyContent: "space-around",
-//     alignItems: "center",
-//     paddingHorizontal: 12,
-//     borderRadius:25,
-//     marginTop:40
-//   },
 
-//   addButton: {
-//     backgroundColor: "#fff",
-//     width: 49,
-//     height: 49,
-//     borderRadius: 16,
-//     justifyContent: "center",
-//     alignItems: "center",
-//   },
-// });
 const styles = StyleSheet.create({
   container: {
     position: "absolute",

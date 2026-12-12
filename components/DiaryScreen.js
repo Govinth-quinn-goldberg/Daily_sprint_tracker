@@ -9,6 +9,7 @@ import {
   ScrollView,
   Image,
 } from "react-native";
+import { saveEntry } from "./DiaryStorage";
 import TopNav from "./TopNav";
 import BottomNav from "./BottomNav";
 import * as ImagePicker from "expo-image-picker";
@@ -31,6 +32,30 @@ export default function DiaryScreen({ onNavigate }) {
       setPhotos(prev => [...prev, ...result.assets]);
     }
   };
+  const handleSave = async () => {
+  if (!title.trim() || !content.trim()) {
+    alert("Please enter a title and some content.");
+    return;
+  }
+
+  const newEntry = {
+    id: Date.now().toString(),
+    date: today.toISOString(),
+    title: title,
+    mood: mood,
+    content: content,
+    photos: photos.map(photo => photo.uri),
+  };
+
+  await saveEntry(newEntry);
+
+  setTitle("");
+  setContent("");
+  setMood("");
+  setPhotos([]);
+
+  alert("Diary entry saved!");
+};
 
   return (
     <View style={styles.container}>
@@ -94,7 +119,9 @@ export default function DiaryScreen({ onNavigate }) {
         >
           <Text style={styles.addPhotos}>＋ Add Photos</Text>
         </TouchableOpacity>
-
+        <TouchableOpacity style={styles.saveButton}onPress={handleSave}>
+            <Text style={styles.saveButtonText}>Save Entry</Text>
+        </TouchableOpacity>
         <View style={styles.photoContainer}>
           {photos.map((photo, index) => (
             <Image
@@ -233,5 +260,18 @@ selectedMood: {
 moodEmoji: {
   fontSize: 19,
 },
+saveButton: {
+  backgroundColor: "#ffffff",
+  padding: 17,
+  borderRadius: 12,
+  alignItems: "center",
+  marginTop: 20,
+  marginBottom: 25,
+},
 
+saveButtonText: {
+  color: "#101010",
+  fontSize: 16,
+  fontWeight: "bold",
+},
 });
